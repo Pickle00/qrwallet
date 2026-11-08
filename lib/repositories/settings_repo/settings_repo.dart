@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:qrwallet/core/database/daos/settings_dao.dart';
 import 'package:qrwallet/core/errors/app_exceptions.dart';
 import 'package:qrwallet/models/app_settings_model.dart';
+import 'package:qrwallet/models/app_theme_mode.dart';
 import 'package:qrwallet/repositories/settings_repo/settings_mappers.dart';
 
 class SettingsRepo {
@@ -36,6 +37,9 @@ class SettingsRepo {
 
   Future<void> setKeepScreenOn({required bool enabled}) =>
       _guard(() => _dao.setKeepScreenOn(enabled));
+
+  Future<void> setThemeMode(AppThemeMode mode) =>
+      _guard(() => _dao.setThemeMode(mode.name));
 
   /// Puts every preference back to its default.
   Future<void> reset() => _guard(_dao.clear);

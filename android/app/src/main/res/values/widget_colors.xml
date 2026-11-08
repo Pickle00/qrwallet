@@ -10,4 +10,5 @@
     <color name="widget_line">#E3E6EA</color>
     <!-- The QR card stays white in dark mode so codes scan reliably. -->
     <color name="widget_qr_card">#FFFFFF</color>
+    <color name="widget_qr_ink">#000000</color>
 </resources>

@@ -5,6 +5,7 @@ import 'package:qrwallet/core/errors/app_exceptions.dart';
 import 'package:qrwallet/core/errors/error_handler.dart';
 import 'package:qrwallet/core/services/backup_file_service.dart';
 import 'package:qrwallet/core/services/biometric_service.dart';
+import 'package:qrwallet/core/services/screen_security_service.dart';
 import 'package:qrwallet/models/app_settings_model.dart';
 import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
 import 'package:qrwallet/repositories/settings_repo/settings_repo.dart';
@@ -16,10 +17,12 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     required EntriesRepo entriesRepo,
     required BiometricService biometric,
     required BackupFileService backupFile,
+    required ScreenSecurityService security,
   }) : _settingsRepo = settingsRepo,
        _entriesRepo = entriesRepo,
        _biometric = biometric,
        _backupFile = backupFile,
+       _security = security,
        super(const SettingsState.initial()) {
     on<SettingsStarted>(_onStarted);
     on<SettingsBiometricLockToggled>(_onBiometricLockToggled);
@@ -35,6 +38,10 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         () => _settingsRepo.setKeepScreenOn(enabled: event.enabled),
       ),
     );
+    on<SettingsThemeModeSelected>(
+      (event, emit) =>
+          _change(emit, () => _settingsRepo.setThemeMode(event.mode)),
+    );
     on<SettingsBackupRequested>(_onBackupRequested);
     on<SettingsRestoreRequested>(_onRestoreRequested);
     on<SettingsDeleteAllRequested>(_onDeleteAllRequested);
@@ -46,6 +53,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   final EntriesRepo _entriesRepo;
   final BiometricService _biometric;
   final BackupFileService _backupFile;
+  final ScreenSecurityService _security;
 
   Future<void> _onStarted(
     SettingsStarted event,
@@ -102,6 +110,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       );
       if (!confirmed) return;
       await _settingsRepo.setBiometricLock(enabled: event.enabled);
+      await _security.setAppLockOn(enabled: event.enabled);
     } on PlatformServiceException catch (e) {
       _failAndRestore(
         emit,

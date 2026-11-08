@@ -1,5 +1,6 @@
 package com.callmepickle.qrwallet.widget
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
@@ -9,15 +10,21 @@ import com.callmepickle.qrwallet.R
 /** Supplies the rows of the list widget. */
 class ListWidgetService : RemoteViewsService() {
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory =
-        Factory(applicationContext)
+        Factory(
+            applicationContext,
+            intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID),
+        )
 
-    private class Factory(private val context: Context) : RemoteViewsFactory {
+    private class Factory(
+        private val context: Context,
+        private val appWidgetId: Int,
+    ) : RemoteViewsFactory {
         private var entries: List<WidgetEntry> = emptyList()
 
         override fun onCreate() = Unit
 
         override fun onDataSetChanged() {
-            entries = WidgetEntries.load(context)
+            entries = WidgetEntries.forWidget(context, appWidgetId, requireQr = false)
         }
 
         override fun onDestroy() {

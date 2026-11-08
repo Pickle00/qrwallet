@@ -49,6 +49,12 @@ class EntriesDao extends DatabaseAccessor<AppDatabase> with _$EntriesDaoMixin {
     );
   }
 
+  Future<int> updatePayload(int id, String payload) {
+    return (update(entryRows)..where((row) => row.id.equals(id))).write(
+      EntryRowsCompanion(payload: Value(payload)),
+    );
+  }
+
   Future<int> setProtected(int id, {required bool protected}) {
     return (update(entryRows)..where((row) => row.id.equals(id))).write(
       EntryRowsCompanion(protected: Value(protected)),

@@ -11,9 +11,8 @@ import com.callmepickle.qrwallet.R
 /** List · 2×4: every pinned entry in a scrolling list; tapping one opens it. */
 class ListWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
-        val hasEntries = WidgetEntries.load(context).isNotEmpty()
         appWidgetIds.forEach { appWidgetId ->
-            if (!hasEntries) {
+            if (WidgetEntries.forWidget(context, appWidgetId, requireQr = false).isEmpty()) {
                 manager.updateAppWidget(appWidgetId, emptyViews(context))
                 return@forEach
             }
@@ -29,5 +28,9 @@ class ListWidgetProvider : AppWidgetProvider() {
             manager.updateAppWidget(appWidgetId, views)
             manager.notifyAppWidgetViewDataChanged(appWidgetId, R.id.list)
         }
+    }
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        WidgetSelection.forget(context, appWidgetIds)
     }
 }

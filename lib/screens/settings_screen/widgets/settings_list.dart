@@ -9,6 +9,7 @@ import 'package:qrwallet/core/theme/app_icons.dart';
 import 'package:qrwallet/core/theme/app_spacing.dart';
 import 'package:qrwallet/core/utils/settings_display_utils.dart';
 import 'package:qrwallet/screens/settings_screen/widgets/privacy_note.dart';
+import 'package:qrwallet/screens/settings_screen/widgets/theme_mode_row.dart';
 import 'package:qrwallet/widgets/app_switch.dart';
 import 'package:qrwallet/widgets/confirm_dialog.dart';
 import 'package:qrwallet/widgets/settings_group.dart';
@@ -50,6 +51,17 @@ class SettingsList extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            SettingsGroup(
+              label: 'Appearance',
+              rows: [
+                ThemeModeRow(
+                  selected: settings.themeMode,
+                  onSelected: (mode) =>
+                      bloc.add(SettingsEvent.themeModeSelected(mode: mode)),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.v14),
             SettingsGroup(
               label: 'Security',
               rows: [

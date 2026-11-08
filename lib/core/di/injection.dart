@@ -6,12 +6,16 @@ import 'package:qrwallet/blocs/home_bloc/home_bloc.dart';
 import 'package:qrwallet/blocs/protected_entries_bloc/protected_entries_bloc.dart';
 import 'package:qrwallet/blocs/scan_bloc/scan_bloc.dart';
 import 'package:qrwallet/blocs/settings_bloc/settings_bloc.dart';
+import 'package:qrwallet/blocs/theme_bloc/theme_bloc.dart';
+import 'package:qrwallet/blocs/widget_picker_bloc/widget_picker_bloc.dart';
 import 'package:qrwallet/core/database/app_database.dart';
 import 'package:qrwallet/core/services/backup_file_service.dart';
 import 'package:qrwallet/core/services/biometric_service.dart';
 import 'package:qrwallet/core/services/clipboard_service.dart';
+import 'package:qrwallet/core/services/payload_cipher.dart';
 import 'package:qrwallet/core/services/qr_import_service.dart';
 import 'package:qrwallet/core/services/screen_display_service.dart';
+import 'package:qrwallet/core/services/screen_security_service.dart';
 import 'package:qrwallet/core/services/share_service.dart';
 import 'package:qrwallet/core/services/widget_sync_service.dart';
 import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
@@ -24,8 +28,9 @@ void configureDependencies() {
   sl
     // Storage
     ..registerLazySingleton<AppDatabase>(AppDatabase.new)
+    ..registerLazySingleton(PayloadCipher.new)
     ..registerLazySingleton(
-      () => EntriesRepo(dao: sl<AppDatabase>().entriesDao),
+      () => EntriesRepo(dao: sl<AppDatabase>().entriesDao, cipher: sl()),
     )
     ..registerLazySingleton(
       () => SettingsRepo(dao: sl<AppDatabase>().settingsDao),
@@ -36,10 +41,15 @@ void configureDependencies() {
     ..registerLazySingleton(ClipboardService.new)
     ..registerLazySingleton(ShareService.new)
     ..registerLazySingleton(ScreenDisplayService.new)
+    ..registerLazySingleton(ScreenSecurityService.new)
     ..registerLazySingleton(QrImportService.new)
     ..registerLazySingleton(() => WidgetSyncService(repo: sl()))
     // BLoCs
-    ..registerFactory(() => AppLockBloc(settingsRepo: sl(), biometric: sl()))
+    ..registerFactory(() => ThemeBloc(settingsRepo: sl()))
+    ..registerFactory(() => WidgetPickerBloc(repo: sl(), widgetSync: sl()))
+    ..registerFactory(
+      () => AppLockBloc(settingsRepo: sl(), biometric: sl(), security: sl()),
+    )
     ..registerFactory(() => HomeBloc(repo: sl()))
     ..registerFactory(
       () => SettingsBloc(
@@ -47,6 +57,7 @@ void configureDependencies() {
         entriesRepo: sl(),
         biometric: sl(),
         backupFile: sl(),
+        security: sl(),
       ),
     )
     ..registerFactory(() => ProtectedEntriesBloc(repo: sl(), biometric: sl()))
@@ -60,6 +71,7 @@ void configureDependencies() {
         clipboard: sl(),
         share: sl(),
         screenDisplay: sl(),
+        security: sl(),
       ),
     );
 }

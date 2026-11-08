@@ -16,6 +16,12 @@ abstract final class AppRoutes {
   /// Edit a saved entry. `extra`: the `EntryModel` to edit.
   static const String edit = '/edit';
 
+  static const String widgetIdParam = 'id';
+  static const String widgetPickerSegment = 'widget/:$widgetIdParam';
+
+  /// Query flag: the widget can only show QR entries.
+  static const String qrOnlyQuery = 'qr';
+
   static const String entryIdParam = 'id';
   static const String entrySegment = 'entry/:$entryIdParam';
 

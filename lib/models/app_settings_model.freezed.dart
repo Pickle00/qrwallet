@@ -17,7 +17,8 @@ mixin _$AppSettingsModel {
 /// Ask for biometrics before the app opens.
  bool get biometricLock;/// Raise the screen to full brightness while an entry is open.
  bool get boostBrightness;/// Keep the screen awake while an entry is open.
- bool get keepScreenOn;
+ bool get keepScreenOn;/// Light, dark, or follow the device.
+ AppThemeMode get themeMode;
 /// Create a copy of AppSettingsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $AppSettingsModelCopyWith<AppSettingsModel> get copyWith => _$AppSettingsModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppSettingsModel&&(identical(other.biometricLock, biometricLock) || other.biometricLock == biometricLock)&&(identical(other.boostBrightness, boostBrightness) || other.boostBrightness == boostBrightness)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppSettingsModel&&(identical(other.biometricLock, biometricLock) || other.biometricLock == biometricLock)&&(identical(other.boostBrightness, boostBrightness) || other.boostBrightness == boostBrightness)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,biometricLock,boostBrightness,keepScreenOn);
+int get hashCode => Object.hash(runtimeType,biometricLock,boostBrightness,keepScreenOn,themeMode);
 
 @override
 String toString() {
-  return 'AppSettingsModel(biometricLock: $biometricLock, boostBrightness: $boostBrightness, keepScreenOn: $keepScreenOn)';
+  return 'AppSettingsModel(biometricLock: $biometricLock, boostBrightness: $boostBrightness, keepScreenOn: $keepScreenOn, themeMode: $themeMode)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $AppSettingsModelCopyWith<$Res>  {
   factory $AppSettingsModelCopyWith(AppSettingsModel value, $Res Function(AppSettingsModel) _then) = _$AppSettingsModelCopyWithImpl;
 @useResult
 $Res call({
- bool biometricLock, bool boostBrightness, bool keepScreenOn
+ bool biometricLock, bool boostBrightness, bool keepScreenOn, AppThemeMode themeMode
 });
 
 
@@ -65,12 +66,13 @@ class _$AppSettingsModelCopyWithImpl<$Res>
 
 /// Create a copy of AppSettingsModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? biometricLock = null,Object? boostBrightness = null,Object? keepScreenOn = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? biometricLock = null,Object? boostBrightness = null,Object? keepScreenOn = null,Object? themeMode = null,}) {
   return _then(_self.copyWith(
 biometricLock: null == biometricLock ? _self.biometricLock : biometricLock // ignore: cast_nullable_to_non_nullable
 as bool,boostBrightness: null == boostBrightness ? _self.boostBrightness : boostBrightness // ignore: cast_nullable_to_non_nullable
 as bool,keepScreenOn: null == keepScreenOn ? _self.keepScreenOn : keepScreenOn // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as AppThemeMode,
   ));
 }
 
@@ -155,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool biometricLock,  bool boostBrightness,  bool keepScreenOn)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool biometricLock,  bool boostBrightness,  bool keepScreenOn,  AppThemeMode themeMode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppSettingsModel() when $default != null:
-return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn);case _:
+return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn,_that.themeMode);case _:
   return orElse();
 
 }
@@ -176,10 +178,10 @@ return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool biometricLock,  bool boostBrightness,  bool keepScreenOn)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool biometricLock,  bool boostBrightness,  bool keepScreenOn,  AppThemeMode themeMode)  $default,) {final _that = this;
 switch (_that) {
 case _AppSettingsModel():
-return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn);case _:
+return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn,_that.themeMode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +198,10 @@ return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool biometricLock,  bool boostBrightness,  bool keepScreenOn)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool biometricLock,  bool boostBrightness,  bool keepScreenOn,  AppThemeMode themeMode)?  $default,) {final _that = this;
 switch (_that) {
 case _AppSettingsModel() when $default != null:
-return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn);case _:
+return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn,_that.themeMode);case _:
   return null;
 
 }
@@ -211,7 +213,7 @@ return $default(_that.biometricLock,_that.boostBrightness,_that.keepScreenOn);ca
 
 
 class _AppSettingsModel implements AppSettingsModel {
-  const _AppSettingsModel({required this.biometricLock, required this.boostBrightness, required this.keepScreenOn});
+  const _AppSettingsModel({required this.biometricLock, required this.boostBrightness, required this.keepScreenOn, required this.themeMode});
   
 
 /// Ask for biometrics before the app opens.
@@ -220,6 +222,8 @@ class _AppSettingsModel implements AppSettingsModel {
 @override final  bool boostBrightness;
 /// Keep the screen awake while an entry is open.
 @override final  bool keepScreenOn;
+/// Light, dark, or follow the device.
+@override final  AppThemeMode themeMode;
 
 /// Create a copy of AppSettingsModel
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +235,16 @@ _$AppSettingsModelCopyWith<_AppSettingsModel> get copyWith => __$AppSettingsMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppSettingsModel&&(identical(other.biometricLock, biometricLock) || other.biometricLock == biometricLock)&&(identical(other.boostBrightness, boostBrightness) || other.boostBrightness == boostBrightness)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppSettingsModel&&(identical(other.biometricLock, biometricLock) || other.biometricLock == biometricLock)&&(identical(other.boostBrightness, boostBrightness) || other.boostBrightness == boostBrightness)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,biometricLock,boostBrightness,keepScreenOn);
+int get hashCode => Object.hash(runtimeType,biometricLock,boostBrightness,keepScreenOn,themeMode);
 
 @override
 String toString() {
-  return 'AppSettingsModel(biometricLock: $biometricLock, boostBrightness: $boostBrightness, keepScreenOn: $keepScreenOn)';
+  return 'AppSettingsModel(biometricLock: $biometricLock, boostBrightness: $boostBrightness, keepScreenOn: $keepScreenOn, themeMode: $themeMode)';
 }
 
 
@@ -251,7 +255,7 @@ abstract mixin class _$AppSettingsModelCopyWith<$Res> implements $AppSettingsMod
   factory _$AppSettingsModelCopyWith(_AppSettingsModel value, $Res Function(_AppSettingsModel) _then) = __$AppSettingsModelCopyWithImpl;
 @override @useResult
 $Res call({
- bool biometricLock, bool boostBrightness, bool keepScreenOn
+ bool biometricLock, bool boostBrightness, bool keepScreenOn, AppThemeMode themeMode
 });
 
 
@@ -268,12 +272,13 @@ class __$AppSettingsModelCopyWithImpl<$Res>
 
 /// Create a copy of AppSettingsModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? biometricLock = null,Object? boostBrightness = null,Object? keepScreenOn = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? biometricLock = null,Object? boostBrightness = null,Object? keepScreenOn = null,Object? themeMode = null,}) {
   return _then(_AppSettingsModel(
 biometricLock: null == biometricLock ? _self.biometricLock : biometricLock // ignore: cast_nullable_to_non_nullable
 as bool,boostBrightness: null == boostBrightness ? _self.boostBrightness : boostBrightness // ignore: cast_nullable_to_non_nullable
 as bool,keepScreenOn: null == keepScreenOn ? _self.keepScreenOn : keepScreenOn // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as AppThemeMode,
   ));
 }
 

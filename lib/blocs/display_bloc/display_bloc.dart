@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qrwallet/blocs/display_bloc/display_event.dart';
 import 'package:qrwallet/blocs/display_bloc/display_state.dart';
@@ -6,6 +8,7 @@ import 'package:qrwallet/core/errors/error_handler.dart';
 import 'package:qrwallet/core/services/biometric_service.dart';
 import 'package:qrwallet/core/services/clipboard_service.dart';
 import 'package:qrwallet/core/services/screen_display_service.dart';
+import 'package:qrwallet/core/services/screen_security_service.dart';
 import 'package:qrwallet/core/services/share_service.dart';
 import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
 import 'package:qrwallet/repositories/settings_repo/settings_repo.dart';
@@ -18,12 +21,14 @@ class DisplayBloc extends Bloc<DisplayEvent, DisplayState> {
     required ClipboardService clipboard,
     required ShareService share,
     required ScreenDisplayService screenDisplay,
+    required ScreenSecurityService security,
   }) : _repo = repo,
        _settingsRepo = settingsRepo,
        _biometric = biometric,
        _clipboard = clipboard,
        _share = share,
        _screenDisplay = screenDisplay,
+       _security = security,
        super(const DisplayState.initial()) {
     on<DisplayStarted>(_onStarted);
     on<DisplayUnlockRequested>(_onUnlockRequested);
@@ -39,6 +44,10 @@ class DisplayBloc extends Bloc<DisplayEvent, DisplayState> {
   final ClipboardService _clipboard;
   final ShareService _share;
   final ScreenDisplayService _screenDisplay;
+  final ScreenSecurityService _security;
+
+  /// True while this screen has asked for screenshots to be blocked.
+  bool _holdingSecurity = false;
 
   Future<void> _onStarted(
     DisplayStarted event,
@@ -66,6 +75,10 @@ class DisplayBloc extends Bloc<DisplayEvent, DisplayState> {
       _repo.watchEntry(event.id),
       onData: (entry) {
         if (entry == null) return const DisplayState.deleted();
+        if (entry.protected && !_holdingSecurity) {
+          _holdingSecurity = true;
+          unawaited(_security.holdForProtectedEntry());
+        }
         // Once unlocked, later changes to the entry keep it on screen.
         if (entry.protected && state is! DisplaySuccess) {
           return DisplayState.locked(entry: entry);
@@ -203,6 +216,7 @@ class DisplayBloc extends Bloc<DisplayEvent, DisplayState> {
   @override
   Future<void> close() async {
     await _screenDisplay.restore();
+    if (_holdingSecurity) await _security.releaseProtectedEntry();
     return super.close();
   }
 }

@@ -55,14 +55,15 @@ extension SettingsEventPatterns on SettingsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SettingsStarted value)?  started,TResult Function( SettingsBiometricLockToggled value)?  biometricLockToggled,TResult Function( SettingsBoostBrightnessToggled value)?  boostBrightnessToggled,TResult Function( SettingsKeepScreenOnToggled value)?  keepScreenOnToggled,TResult Function( SettingsBackupRequested value)?  backupRequested,TResult Function( SettingsRestoreRequested value)?  restoreRequested,TResult Function( SettingsDeleteAllRequested value)?  deleteAllRequested,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SettingsStarted value)?  started,TResult Function( SettingsBiometricLockToggled value)?  biometricLockToggled,TResult Function( SettingsBoostBrightnessToggled value)?  boostBrightnessToggled,TResult Function( SettingsKeepScreenOnToggled value)?  keepScreenOnToggled,TResult Function( SettingsThemeModeSelected value)?  themeModeSelected,TResult Function( SettingsBackupRequested value)?  backupRequested,TResult Function( SettingsRestoreRequested value)?  restoreRequested,TResult Function( SettingsDeleteAllRequested value)?  deleteAllRequested,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case SettingsStarted() when started != null:
 return started(_that);case SettingsBiometricLockToggled() when biometricLockToggled != null:
 return biometricLockToggled(_that);case SettingsBoostBrightnessToggled() when boostBrightnessToggled != null:
 return boostBrightnessToggled(_that);case SettingsKeepScreenOnToggled() when keepScreenOnToggled != null:
-return keepScreenOnToggled(_that);case SettingsBackupRequested() when backupRequested != null:
+return keepScreenOnToggled(_that);case SettingsThemeModeSelected() when themeModeSelected != null:
+return themeModeSelected(_that);case SettingsBackupRequested() when backupRequested != null:
 return backupRequested(_that);case SettingsRestoreRequested() when restoreRequested != null:
 return restoreRequested(_that);case SettingsDeleteAllRequested() when deleteAllRequested != null:
 return deleteAllRequested(_that);case _:
@@ -83,14 +84,15 @@ return deleteAllRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SettingsStarted value)  started,required TResult Function( SettingsBiometricLockToggled value)  biometricLockToggled,required TResult Function( SettingsBoostBrightnessToggled value)  boostBrightnessToggled,required TResult Function( SettingsKeepScreenOnToggled value)  keepScreenOnToggled,required TResult Function( SettingsBackupRequested value)  backupRequested,required TResult Function( SettingsRestoreRequested value)  restoreRequested,required TResult Function( SettingsDeleteAllRequested value)  deleteAllRequested,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SettingsStarted value)  started,required TResult Function( SettingsBiometricLockToggled value)  biometricLockToggled,required TResult Function( SettingsBoostBrightnessToggled value)  boostBrightnessToggled,required TResult Function( SettingsKeepScreenOnToggled value)  keepScreenOnToggled,required TResult Function( SettingsThemeModeSelected value)  themeModeSelected,required TResult Function( SettingsBackupRequested value)  backupRequested,required TResult Function( SettingsRestoreRequested value)  restoreRequested,required TResult Function( SettingsDeleteAllRequested value)  deleteAllRequested,}){
 final _that = this;
 switch (_that) {
 case SettingsStarted():
 return started(_that);case SettingsBiometricLockToggled():
 return biometricLockToggled(_that);case SettingsBoostBrightnessToggled():
 return boostBrightnessToggled(_that);case SettingsKeepScreenOnToggled():
-return keepScreenOnToggled(_that);case SettingsBackupRequested():
+return keepScreenOnToggled(_that);case SettingsThemeModeSelected():
+return themeModeSelected(_that);case SettingsBackupRequested():
 return backupRequested(_that);case SettingsRestoreRequested():
 return restoreRequested(_that);case SettingsDeleteAllRequested():
 return deleteAllRequested(_that);}
@@ -107,14 +109,15 @@ return deleteAllRequested(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SettingsStarted value)?  started,TResult? Function( SettingsBiometricLockToggled value)?  biometricLockToggled,TResult? Function( SettingsBoostBrightnessToggled value)?  boostBrightnessToggled,TResult? Function( SettingsKeepScreenOnToggled value)?  keepScreenOnToggled,TResult? Function( SettingsBackupRequested value)?  backupRequested,TResult? Function( SettingsRestoreRequested value)?  restoreRequested,TResult? Function( SettingsDeleteAllRequested value)?  deleteAllRequested,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SettingsStarted value)?  started,TResult? Function( SettingsBiometricLockToggled value)?  biometricLockToggled,TResult? Function( SettingsBoostBrightnessToggled value)?  boostBrightnessToggled,TResult? Function( SettingsKeepScreenOnToggled value)?  keepScreenOnToggled,TResult? Function( SettingsThemeModeSelected value)?  themeModeSelected,TResult? Function( SettingsBackupRequested value)?  backupRequested,TResult? Function( SettingsRestoreRequested value)?  restoreRequested,TResult? Function( SettingsDeleteAllRequested value)?  deleteAllRequested,}){
 final _that = this;
 switch (_that) {
 case SettingsStarted() when started != null:
 return started(_that);case SettingsBiometricLockToggled() when biometricLockToggled != null:
 return biometricLockToggled(_that);case SettingsBoostBrightnessToggled() when boostBrightnessToggled != null:
 return boostBrightnessToggled(_that);case SettingsKeepScreenOnToggled() when keepScreenOnToggled != null:
-return keepScreenOnToggled(_that);case SettingsBackupRequested() when backupRequested != null:
+return keepScreenOnToggled(_that);case SettingsThemeModeSelected() when themeModeSelected != null:
+return themeModeSelected(_that);case SettingsBackupRequested() when backupRequested != null:
 return backupRequested(_that);case SettingsRestoreRequested() when restoreRequested != null:
 return restoreRequested(_that);case SettingsDeleteAllRequested() when deleteAllRequested != null:
 return deleteAllRequested(_that);case _:
@@ -134,13 +137,14 @@ return deleteAllRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( bool enabled)?  biometricLockToggled,TResult Function( bool enabled)?  boostBrightnessToggled,TResult Function( bool enabled)?  keepScreenOnToggled,TResult Function()?  backupRequested,TResult Function()?  restoreRequested,TResult Function()?  deleteAllRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( bool enabled)?  biometricLockToggled,TResult Function( bool enabled)?  boostBrightnessToggled,TResult Function( bool enabled)?  keepScreenOnToggled,TResult Function( AppThemeMode mode)?  themeModeSelected,TResult Function()?  backupRequested,TResult Function()?  restoreRequested,TResult Function()?  deleteAllRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SettingsStarted() when started != null:
 return started();case SettingsBiometricLockToggled() when biometricLockToggled != null:
 return biometricLockToggled(_that.enabled);case SettingsBoostBrightnessToggled() when boostBrightnessToggled != null:
 return boostBrightnessToggled(_that.enabled);case SettingsKeepScreenOnToggled() when keepScreenOnToggled != null:
-return keepScreenOnToggled(_that.enabled);case SettingsBackupRequested() when backupRequested != null:
+return keepScreenOnToggled(_that.enabled);case SettingsThemeModeSelected() when themeModeSelected != null:
+return themeModeSelected(_that.mode);case SettingsBackupRequested() when backupRequested != null:
 return backupRequested();case SettingsRestoreRequested() when restoreRequested != null:
 return restoreRequested();case SettingsDeleteAllRequested() when deleteAllRequested != null:
 return deleteAllRequested();case _:
@@ -161,13 +165,14 @@ return deleteAllRequested();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( bool enabled)  biometricLockToggled,required TResult Function( bool enabled)  boostBrightnessToggled,required TResult Function( bool enabled)  keepScreenOnToggled,required TResult Function()  backupRequested,required TResult Function()  restoreRequested,required TResult Function()  deleteAllRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( bool enabled)  biometricLockToggled,required TResult Function( bool enabled)  boostBrightnessToggled,required TResult Function( bool enabled)  keepScreenOnToggled,required TResult Function( AppThemeMode mode)  themeModeSelected,required TResult Function()  backupRequested,required TResult Function()  restoreRequested,required TResult Function()  deleteAllRequested,}) {final _that = this;
 switch (_that) {
 case SettingsStarted():
 return started();case SettingsBiometricLockToggled():
 return biometricLockToggled(_that.enabled);case SettingsBoostBrightnessToggled():
 return boostBrightnessToggled(_that.enabled);case SettingsKeepScreenOnToggled():
-return keepScreenOnToggled(_that.enabled);case SettingsBackupRequested():
+return keepScreenOnToggled(_that.enabled);case SettingsThemeModeSelected():
+return themeModeSelected(_that.mode);case SettingsBackupRequested():
 return backupRequested();case SettingsRestoreRequested():
 return restoreRequested();case SettingsDeleteAllRequested():
 return deleteAllRequested();}
@@ -184,13 +189,14 @@ return deleteAllRequested();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( bool enabled)?  biometricLockToggled,TResult? Function( bool enabled)?  boostBrightnessToggled,TResult? Function( bool enabled)?  keepScreenOnToggled,TResult? Function()?  backupRequested,TResult? Function()?  restoreRequested,TResult? Function()?  deleteAllRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( bool enabled)?  biometricLockToggled,TResult? Function( bool enabled)?  boostBrightnessToggled,TResult? Function( bool enabled)?  keepScreenOnToggled,TResult? Function( AppThemeMode mode)?  themeModeSelected,TResult? Function()?  backupRequested,TResult? Function()?  restoreRequested,TResult? Function()?  deleteAllRequested,}) {final _that = this;
 switch (_that) {
 case SettingsStarted() when started != null:
 return started();case SettingsBiometricLockToggled() when biometricLockToggled != null:
 return biometricLockToggled(_that.enabled);case SettingsBoostBrightnessToggled() when boostBrightnessToggled != null:
 return boostBrightnessToggled(_that.enabled);case SettingsKeepScreenOnToggled() when keepScreenOnToggled != null:
-return keepScreenOnToggled(_that.enabled);case SettingsBackupRequested() when backupRequested != null:
+return keepScreenOnToggled(_that.enabled);case SettingsThemeModeSelected() when themeModeSelected != null:
+return themeModeSelected(_that.mode);case SettingsBackupRequested() when backupRequested != null:
 return backupRequested();case SettingsRestoreRequested() when restoreRequested != null:
 return restoreRequested();case SettingsDeleteAllRequested() when deleteAllRequested != null:
 return deleteAllRequested();case _:
@@ -425,6 +431,72 @@ class _$SettingsKeepScreenOnToggledCopyWithImpl<$Res>
   return _then(SettingsKeepScreenOnToggled(
 enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
 as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class SettingsThemeModeSelected implements SettingsEvent {
+  const SettingsThemeModeSelected({required this.mode});
+  
+
+ final  AppThemeMode mode;
+
+/// Create a copy of SettingsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SettingsThemeModeSelectedCopyWith<SettingsThemeModeSelected> get copyWith => _$SettingsThemeModeSelectedCopyWithImpl<SettingsThemeModeSelected>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsThemeModeSelected&&(identical(other.mode, mode) || other.mode == mode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,mode);
+
+@override
+String toString() {
+  return 'SettingsEvent.themeModeSelected(mode: $mode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SettingsThemeModeSelectedCopyWith<$Res> implements $SettingsEventCopyWith<$Res> {
+  factory $SettingsThemeModeSelectedCopyWith(SettingsThemeModeSelected value, $Res Function(SettingsThemeModeSelected) _then) = _$SettingsThemeModeSelectedCopyWithImpl;
+@useResult
+$Res call({
+ AppThemeMode mode
+});
+
+
+
+
+}
+/// @nodoc
+class _$SettingsThemeModeSelectedCopyWithImpl<$Res>
+    implements $SettingsThemeModeSelectedCopyWith<$Res> {
+  _$SettingsThemeModeSelectedCopyWithImpl(this._self, this._then);
+
+  final SettingsThemeModeSelected _self;
+  final $Res Function(SettingsThemeModeSelected) _then;
+
+/// Create a copy of SettingsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? mode = null,}) {
+  return _then(SettingsThemeModeSelected(
+mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
+as AppThemeMode,
   ));
 }
 

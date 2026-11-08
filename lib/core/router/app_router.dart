@@ -12,6 +12,7 @@ import 'package:qrwallet/screens/save_qr_screen/save_qr_screen.dart';
 import 'package:qrwallet/screens/scan_screen/scan_screen.dart';
 import 'package:qrwallet/screens/settings_screen/settings_screen.dart';
 import 'package:qrwallet/screens/type_details_screen/type_details_screen.dart';
+import 'package:qrwallet/screens/widget_picker_screen/widget_picker_screen.dart';
 
 abstract final class AppRouter {
   static final GoRouter router = GoRouter(
@@ -21,8 +22,17 @@ abstract final class AppRouter {
         path: AppRoutes.home,
         builder: (context, state) => const HomeScreen(),
         routes: [
-          // Nested so that opening an entry from outside the app (a widget)
-          // still has the home screen below it.
+          // Nested so that opening one of these from outside the app (a
+          // widget) still has the home screen below it.
+          GoRoute(
+            path: AppRoutes.widgetPickerSegment,
+            redirect: (context, state) =>
+                _widgetId(state) == null ? AppRoutes.home : null,
+            builder: (context, state) => WidgetPickerScreen(
+              widgetId: _widgetId(state)!,
+              qrOnly: state.uri.queryParameters[AppRoutes.qrOnlyQuery] == '1',
+            ),
+          ),
           GoRoute(
             path: AppRoutes.entrySegment,
             redirect: (context, state) =>
@@ -85,6 +95,9 @@ abstract final class AppRouter {
       ),
     ],
   );
+
+  static int? _widgetId(GoRouterState state) =>
+      int.tryParse(state.pathParameters[AppRoutes.widgetIdParam] ?? '');
 
   static int? _entryId(GoRouterState state) =>
       int.tryParse(state.pathParameters[AppRoutes.entryIdParam] ?? '');

@@ -47,4 +47,6 @@ dependencies {
     // Theme.AppCompat for the biometric prompt, and the widget code's androidx helpers.
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.15.0")
+    // Draws the widget QR codes in memory.
+    implementation("com.google.zxing:core:3.5.3")
 }

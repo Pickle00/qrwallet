@@ -23,6 +23,9 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
   Future<void> setKeepScreenOn(bool value) =>
       _write(AppSettingsRowsCompanion(keepScreenOn: Value(value)));
 
+  Future<void> setThemeMode(String name) =>
+      _write(AppSettingsRowsCompanion(themeMode: Value(name)));
+
   Future<void> clear() => delete(appSettingsRows).go();
 
   SimpleSelectStatement<$AppSettingsRowsTable, AppSettingsRow> _row() =>

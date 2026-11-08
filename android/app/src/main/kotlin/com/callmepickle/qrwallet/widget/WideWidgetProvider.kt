@@ -21,7 +21,7 @@ class WideWidgetProvider : CyclingWidgetProvider() {
     ) {
         val entry = entries[index]
 
-        WidgetBitmaps.qrCard(context, entry.qrPath.orEmpty(), QR_SIZE_DP, QR_RADIUS_DP)
+        WidgetBitmaps.qrCard(context, entry.payload.orEmpty(), QR_SIZE_DP, QR_RADIUS_DP)
             ?.let { views.setImageViewBitmap(R.id.qr_image, it) }
         views.setContentDescription(R.id.qr_image, context.getString(R.string.widget_qr_description, entry.name))
         views.setTextViewText(R.id.name, entry.name)

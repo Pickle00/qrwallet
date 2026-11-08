@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:qrwallet/models/app_theme_mode.dart';
 
 part 'settings_event.freezed.dart';
 
@@ -11,6 +12,8 @@ sealed class SettingsEvent with _$SettingsEvent {
       SettingsBoostBrightnessToggled;
   const factory SettingsEvent.keepScreenOnToggled({required bool enabled}) =
       SettingsKeepScreenOnToggled;
+  const factory SettingsEvent.themeModeSelected({required AppThemeMode mode}) =
+      SettingsThemeModeSelected;
   const factory SettingsEvent.backupRequested() = SettingsBackupRequested;
   const factory SettingsEvent.restoreRequested() = SettingsRestoreRequested;
   const factory SettingsEvent.deleteAllRequested() = SettingsDeleteAllRequested;

@@ -3,7 +3,6 @@ package com.callmepickle.qrwallet.widget
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -11,6 +10,13 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import androidx.core.content.ContextCompat
 import com.callmepickle.qrwallet.R
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.WriterException
+import com.google.zxing.qrcode.QRCodeWriter
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** Draws the pictures the widget layouts cannot build from views alone. */
@@ -20,6 +26,9 @@ object WidgetBitmaps {
     private const val DOT_SIZE_DP = 6f
     private const val DOT_GAP_DP = 6f
     private const val BORDER_DP = 1f
+
+    /** White space around the code, as a share of the card, like the design. */
+    private const val QR_MARGIN_FRACTION = 0.0875f
 
     fun isDark(context: Context): Boolean =
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -31,27 +40,64 @@ object WidgetBitmaps {
     private fun color(context: Context, res: Int): Int =
         ContextCompat.getColor(context, res)
 
-    /** The QR image on a white rounded card with a hairline border. */
-    fun qrCard(context: Context, path: String, sizeDp: Float, radiusDp: Float): Bitmap? {
-        val source = BitmapFactory.decodeFile(path) ?: return null
+    /**
+     * The QR for [payload] drawn on a white rounded card with a hairline
+     * border, or null when the content cannot be drawn as a QR. Drawn here in
+     * memory each time, so no image of the QR is ever saved.
+     */
+    fun qrCard(context: Context, payload: String, sizeDp: Float, radiusDp: Float): Bitmap? {
+        val matrix = try {
+            QRCodeWriter().encode(
+                payload,
+                BarcodeFormat.QR_CODE,
+                0,
+                0,
+                mapOf(
+                    EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M,
+                    EncodeHintType.MARGIN to 0,
+                ),
+            )
+        } catch (e: WriterException) {
+            return null
+        } catch (e: IllegalArgumentException) {
+            return null
+        }
+
         val size = px(context, sizeDp).roundToInt()
         val radius = px(context, radiusDp)
         val border = px(context, BORDER_DP)
         val result = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(result)
-
         val card = RectF(0f, 0f, size.toFloat(), size.toFloat())
+
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.color = color(context, R.color.widget_qr_card)
         }
         canvas.drawRoundRect(card, radius, radius, fill)
-        // The PNG carries its own white margin, so it fills the card. It is
-        // clipped to the rounded shape so its square corners do not show.
+
+        // Clip to the rounded shape, then paint each dark module as a square.
         canvas.save()
         canvas.clipPath(Path().apply { addRoundRect(card, radius, radius, Path.Direction.CW) })
-        canvas.drawBitmap(source, null, card, Paint(Paint.FILTER_BITMAP_FLAG))
+        val margin = size * QR_MARGIN_FRACTION
+        val module = (size - 2 * margin) / matrix.width
+        val ink = Paint().apply {
+            this.color = color(context, R.color.widget_qr_ink)
+            isAntiAlias = false
+        }
+        for (y in 0 until matrix.height) {
+            for (x in 0 until matrix.width) {
+                if (!matrix.get(x, y)) continue
+                // Rounding the edges outward keeps neighbouring modules seamless.
+                canvas.drawRect(
+                    floor(margin + x * module),
+                    floor(margin + y * module),
+                    ceil(margin + (x + 1) * module),
+                    ceil(margin + (y + 1) * module),
+                    ink,
+                )
+            }
+        }
         canvas.restore()
-        source.recycle()
 
         val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -59,12 +105,7 @@ object WidgetBitmaps {
             this.color = color(context, R.color.widget_line)
         }
         val half = border / 2f
-        canvas.drawRoundRect(
-            RectF(half, half, size - half, size - half),
-            radius,
-            radius,
-            stroke,
-        )
+        canvas.drawRoundRect(RectF(half, half, size - half, size - half), radius, radius, stroke)
         return result
     }
 

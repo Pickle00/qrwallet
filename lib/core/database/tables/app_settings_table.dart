@@ -12,6 +12,9 @@ class AppSettingsRows extends Table {
       boolean().withDefault(const Constant(true))();
   BoolColumn get keepScreenOn => boolean().withDefault(const Constant(true))();
 
+  /// Name of an `AppThemeMode`.
+  TextColumn get themeMode => text().withDefault(const Constant('light'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }

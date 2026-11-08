@@ -40,12 +40,18 @@ abstract class CyclingWidgetProvider : AppWidgetProvider() {
             AppWidgetManager.INVALID_APPWIDGET_ID,
         )
         if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) return
-        WidgetState.step(context, appWidgetId, delta, WidgetEntries.loadWithQr(context).size)
+        WidgetState.step(
+            context,
+            appWidgetId,
+            delta,
+            WidgetEntries.forWidget(context, appWidgetId, requireQr = true).size,
+        )
         update(context, AppWidgetManager.getInstance(context), appWidgetId)
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         WidgetState.forget(context, appWidgetIds)
+        WidgetSelection.forget(context, appWidgetIds)
     }
 
     /** Wires the previous and next buttons, hiding them when there is one entry. */
@@ -64,7 +70,7 @@ abstract class CyclingWidgetProvider : AppWidgetProvider() {
     }
 
     private fun update(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
-        val entries = WidgetEntries.loadWithQr(context)
+        val entries = WidgetEntries.forWidget(context, appWidgetId, requireQr = true)
         val views = if (entries.isEmpty()) {
             emptyViews(context)
         } else {

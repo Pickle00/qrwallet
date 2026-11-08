@@ -4,6 +4,7 @@ import 'package:qrwallet/blocs/app_lock_bloc/app_lock_state.dart';
 import 'package:qrwallet/core/errors/app_exceptions.dart';
 import 'package:qrwallet/core/errors/error_handler.dart';
 import 'package:qrwallet/core/services/biometric_service.dart';
+import 'package:qrwallet/core/services/screen_security_service.dart';
 import 'package:qrwallet/repositories/settings_repo/settings_repo.dart';
 
 /// Decides whether the app opens locked and runs the biometric check.
@@ -11,8 +12,10 @@ class AppLockBloc extends Bloc<AppLockEvent, AppLockState> {
   AppLockBloc({
     required SettingsRepo settingsRepo,
     required BiometricService biometric,
+    required ScreenSecurityService security,
   }) : _settingsRepo = settingsRepo,
        _biometric = biometric,
+       _security = security,
        super(const AppLockState.initial()) {
     on<AppLockStarted>(_onStarted);
     on<AppLockUnlockRequested>(_onUnlockRequested);
@@ -20,6 +23,7 @@ class AppLockBloc extends Bloc<AppLockEvent, AppLockState> {
 
   final SettingsRepo _settingsRepo;
   final BiometricService _biometric;
+  final ScreenSecurityService _security;
 
   Future<void> _onStarted(
     AppLockStarted event,
@@ -28,6 +32,7 @@ class AppLockBloc extends Bloc<AppLockEvent, AppLockState> {
     emit(const AppLockState.loading());
     try {
       final settings = await _settingsRepo.readSettings();
+      await _security.setAppLockOn(enabled: settings.biometricLock);
       if (!settings.biometricLock) {
         emit(const AppLockState.success(locked: false));
         return;

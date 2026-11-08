@@ -4,7 +4,8 @@ import 'package:qrwallet/models/entry_draft_model.dart';
 import 'package:qrwallet/models/entry_model.dart';
 
 extension EntryRowMapper on EntryRow {
-  EntryModel toModel() => EntryModel(
+  /// [payload] is the decrypted content; the row holds it encrypted.
+  EntryModel toModel({required String payload}) => EntryModel(
     id: id,
     name: name,
     emoji: emoji,
@@ -21,28 +22,31 @@ extension EntryRowMapper on EntryRow {
 
 extension EntryDraftMapper on EntryDraftModel {
   /// For a new row. The DAO assigns `sortOrder` when it inserts.
-  EntryRowsCompanion toInsertCompanion() => EntryRowsCompanion(
-    name: Value(name.trim()),
-    emoji: Value(emoji),
-    color: Value(color),
-    payload: Value(payload.trim()),
-    kind: Value(kind),
-    entryGroup: Value(group),
-    pinned: Value(pinned),
-    protected: Value(protected),
-    sortOrder: const Value(0),
-    createdAt: Value(DateTime.now()),
-  );
+  /// [encryptedPayload] is the content as it is stored.
+  EntryRowsCompanion toInsertCompanion({required String encryptedPayload}) =>
+      EntryRowsCompanion(
+        name: Value(name.trim()),
+        emoji: Value(emoji),
+        color: Value(color),
+        payload: Value(encryptedPayload),
+        kind: Value(kind),
+        entryGroup: Value(group),
+        pinned: Value(pinned),
+        protected: Value(protected),
+        sortOrder: const Value(0),
+        createdAt: Value(DateTime.now()),
+      );
 
   /// For an existing row: leaves `sortOrder` and `createdAt` untouched.
-  EntryRowsCompanion toUpdateCompanion() => EntryRowsCompanion(
-    name: Value(name.trim()),
-    emoji: Value(emoji),
-    color: Value(color),
-    payload: Value(payload.trim()),
-    kind: Value(kind),
-    entryGroup: Value(group),
-    pinned: Value(pinned),
-    protected: Value(protected),
-  );
+  EntryRowsCompanion toUpdateCompanion({required String encryptedPayload}) =>
+      EntryRowsCompanion(
+        name: Value(name.trim()),
+        emoji: Value(emoji),
+        color: Value(color),
+        payload: Value(encryptedPayload),
+        kind: Value(kind),
+        entryGroup: Value(group),
+        pinned: Value(pinned),
+        protected: Value(protected),
+      );
 }

@@ -47,3 +47,13 @@ class BackupFormatException implements Exception {
   @override
   String toString() => 'BackupFormatException: $message';
 }
+
+/// Saved content could not be encrypted or decrypted.
+class PayloadCryptoException implements Exception {
+  const PayloadCryptoException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => 'PayloadCryptoException: $message';
+}

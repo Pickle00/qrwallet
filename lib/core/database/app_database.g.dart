@@ -721,12 +721,25 @@ class $AppSettingsRowsTable extends AppSettingsRows
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _themeModeMeta = const VerificationMeta(
+    'themeMode',
+  );
+  @override
+  late final GeneratedColumn<String> themeMode = GeneratedColumn<String>(
+    'theme_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('light'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
     biometricLock,
     boostBrightness,
     keepScreenOn,
+    themeMode,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -770,6 +783,12 @@ class $AppSettingsRowsTable extends AppSettingsRows
         ),
       );
     }
+    if (data.containsKey('theme_mode')) {
+      context.handle(
+        _themeModeMeta,
+        themeMode.isAcceptableOrUnknown(data['theme_mode']!, _themeModeMeta),
+      );
+    }
     return context;
   }
 
@@ -795,6 +814,10 @@ class $AppSettingsRowsTable extends AppSettingsRows
         DriftSqlType.bool,
         data['${effectivePrefix}keep_screen_on'],
       )!,
+      themeMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme_mode'],
+      )!,
     );
   }
 
@@ -809,11 +832,15 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   final bool biometricLock;
   final bool boostBrightness;
   final bool keepScreenOn;
+
+  /// Name of an `AppThemeMode`.
+  final String themeMode;
   const AppSettingsRow({
     required this.id,
     required this.biometricLock,
     required this.boostBrightness,
     required this.keepScreenOn,
+    required this.themeMode,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -822,6 +849,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     map['biometric_lock'] = Variable<bool>(biometricLock);
     map['boost_brightness'] = Variable<bool>(boostBrightness);
     map['keep_screen_on'] = Variable<bool>(keepScreenOn);
+    map['theme_mode'] = Variable<String>(themeMode);
     return map;
   }
 
@@ -831,6 +859,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       biometricLock: Value(biometricLock),
       boostBrightness: Value(boostBrightness),
       keepScreenOn: Value(keepScreenOn),
+      themeMode: Value(themeMode),
     );
   }
 
@@ -844,6 +873,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       biometricLock: serializer.fromJson<bool>(json['biometricLock']),
       boostBrightness: serializer.fromJson<bool>(json['boostBrightness']),
       keepScreenOn: serializer.fromJson<bool>(json['keepScreenOn']),
+      themeMode: serializer.fromJson<String>(json['themeMode']),
     );
   }
   @override
@@ -854,6 +884,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       'biometricLock': serializer.toJson<bool>(biometricLock),
       'boostBrightness': serializer.toJson<bool>(boostBrightness),
       'keepScreenOn': serializer.toJson<bool>(keepScreenOn),
+      'themeMode': serializer.toJson<String>(themeMode),
     };
   }
 
@@ -862,11 +893,13 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     bool? biometricLock,
     bool? boostBrightness,
     bool? keepScreenOn,
+    String? themeMode,
   }) => AppSettingsRow(
     id: id ?? this.id,
     biometricLock: biometricLock ?? this.biometricLock,
     boostBrightness: boostBrightness ?? this.boostBrightness,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+    themeMode: themeMode ?? this.themeMode,
   );
   AppSettingsRow copyWithCompanion(AppSettingsRowsCompanion data) {
     return AppSettingsRow(
@@ -880,6 +913,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       keepScreenOn: data.keepScreenOn.present
           ? data.keepScreenOn.value
           : this.keepScreenOn,
+      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
     );
   }
 
@@ -889,14 +923,15 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ..write('id: $id, ')
           ..write('biometricLock: $biometricLock, ')
           ..write('boostBrightness: $boostBrightness, ')
-          ..write('keepScreenOn: $keepScreenOn')
+          ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('themeMode: $themeMode')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(id, biometricLock, boostBrightness, keepScreenOn);
+      Object.hash(id, biometricLock, boostBrightness, keepScreenOn, themeMode);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -904,7 +939,8 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           other.id == this.id &&
           other.biometricLock == this.biometricLock &&
           other.boostBrightness == this.boostBrightness &&
-          other.keepScreenOn == this.keepScreenOn);
+          other.keepScreenOn == this.keepScreenOn &&
+          other.themeMode == this.themeMode);
 }
 
 class AppSettingsRowsCompanion extends UpdateCompanion<AppSettingsRow> {
@@ -912,29 +948,34 @@ class AppSettingsRowsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<bool> biometricLock;
   final Value<bool> boostBrightness;
   final Value<bool> keepScreenOn;
+  final Value<String> themeMode;
   const AppSettingsRowsCompanion({
     this.id = const Value.absent(),
     this.biometricLock = const Value.absent(),
     this.boostBrightness = const Value.absent(),
     this.keepScreenOn = const Value.absent(),
+    this.themeMode = const Value.absent(),
   });
   AppSettingsRowsCompanion.insert({
     this.id = const Value.absent(),
     this.biometricLock = const Value.absent(),
     this.boostBrightness = const Value.absent(),
     this.keepScreenOn = const Value.absent(),
+    this.themeMode = const Value.absent(),
   });
   static Insertable<AppSettingsRow> custom({
     Expression<int>? id,
     Expression<bool>? biometricLock,
     Expression<bool>? boostBrightness,
     Expression<bool>? keepScreenOn,
+    Expression<String>? themeMode,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (biometricLock != null) 'biometric_lock': biometricLock,
       if (boostBrightness != null) 'boost_brightness': boostBrightness,
       if (keepScreenOn != null) 'keep_screen_on': keepScreenOn,
+      if (themeMode != null) 'theme_mode': themeMode,
     });
   }
 
@@ -943,12 +984,14 @@ class AppSettingsRowsCompanion extends UpdateCompanion<AppSettingsRow> {
     Value<bool>? biometricLock,
     Value<bool>? boostBrightness,
     Value<bool>? keepScreenOn,
+    Value<String>? themeMode,
   }) {
     return AppSettingsRowsCompanion(
       id: id ?? this.id,
       biometricLock: biometricLock ?? this.biometricLock,
       boostBrightness: boostBrightness ?? this.boostBrightness,
       keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+      themeMode: themeMode ?? this.themeMode,
     );
   }
 
@@ -967,6 +1010,9 @@ class AppSettingsRowsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (keepScreenOn.present) {
       map['keep_screen_on'] = Variable<bool>(keepScreenOn.value);
     }
+    if (themeMode.present) {
+      map['theme_mode'] = Variable<String>(themeMode.value);
+    }
     return map;
   }
 
@@ -976,7 +1022,8 @@ class AppSettingsRowsCompanion extends UpdateCompanion<AppSettingsRow> {
           ..write('id: $id, ')
           ..write('biometricLock: $biometricLock, ')
           ..write('boostBrightness: $boostBrightness, ')
-          ..write('keepScreenOn: $keepScreenOn')
+          ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('themeMode: $themeMode')
           ..write(')'))
         .toString();
   }
@@ -1315,6 +1362,7 @@ typedef $$AppSettingsRowsTableCreateCompanionBuilder =
       Value<bool> biometricLock,
       Value<bool> boostBrightness,
       Value<bool> keepScreenOn,
+      Value<String> themeMode,
     });
 typedef $$AppSettingsRowsTableUpdateCompanionBuilder =
     AppSettingsRowsCompanion Function({
@@ -1322,6 +1370,7 @@ typedef $$AppSettingsRowsTableUpdateCompanionBuilder =
       Value<bool> biometricLock,
       Value<bool> boostBrightness,
       Value<bool> keepScreenOn,
+      Value<String> themeMode,
     });
 
 class $$AppSettingsRowsTableFilterComposer
@@ -1350,6 +1399,11 @@ class $$AppSettingsRowsTableFilterComposer
 
   ColumnFilters<bool> get keepScreenOn => $composableBuilder(
     column: $table.keepScreenOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get themeMode => $composableBuilder(
+    column: $table.themeMode,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1382,6 +1436,11 @@ class $$AppSettingsRowsTableOrderingComposer
     column: $table.keepScreenOn,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get themeMode => $composableBuilder(
+    column: $table.themeMode,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AppSettingsRowsTableAnnotationComposer
@@ -1410,6 +1469,9 @@ class $$AppSettingsRowsTableAnnotationComposer
     column: $table.keepScreenOn,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get themeMode =>
+      $composableBuilder(column: $table.themeMode, builder: (column) => column);
 }
 
 class $$AppSettingsRowsTableTableManager
@@ -1453,11 +1515,13 @@ class $$AppSettingsRowsTableTableManager
                 Value<bool> biometricLock = const Value.absent(),
                 Value<bool> boostBrightness = const Value.absent(),
                 Value<bool> keepScreenOn = const Value.absent(),
+                Value<String> themeMode = const Value.absent(),
               }) => AppSettingsRowsCompanion(
                 id: id,
                 biometricLock: biometricLock,
                 boostBrightness: boostBrightness,
                 keepScreenOn: keepScreenOn,
+                themeMode: themeMode,
               ),
           createCompanionCallback:
               ({
@@ -1465,11 +1529,13 @@ class $$AppSettingsRowsTableTableManager
                 Value<bool> biometricLock = const Value.absent(),
                 Value<bool> boostBrightness = const Value.absent(),
                 Value<bool> keepScreenOn = const Value.absent(),
+                Value<String> themeMode = const Value.absent(),
               }) => AppSettingsRowsCompanion.insert(
                 id: id,
                 biometricLock: biometricLock,
                 boostBrightness: boostBrightness,
                 keepScreenOn: keepScreenOn,
+                themeMode: themeMode,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

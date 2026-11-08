@@ -1,7 +1,6 @@
 package com.callmepickle.qrwallet.widget
 
 import android.content.Context
-import es.antonborri.home_widget.HomeWidgetPlugin
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -17,11 +16,13 @@ data class WidgetEntry(
     val initials: String,
     val kind: String,
     val subtitle: String,
+    val pinned: Boolean,
     val tileLight: Int,
     val tileDark: Int,
     val accentLight: Int,
     val accentDark: Int,
-    val qrPath: String?,
+    /** The QR content; only QR entries have it. */
+    val payload: String?,
 ) {
     fun tileColor(dark: Boolean): Int = if (dark) tileDark else tileLight
 
@@ -29,12 +30,9 @@ data class WidgetEntry(
 }
 
 object WidgetEntries {
-    private const val KEY = "widget_entries"
-
-    /** Every pinned, unprotected entry in the app's order. */
+    /** Every unprotected entry in the app's order. */
     fun load(context: Context): List<WidgetEntry> {
-        val raw = HomeWidgetPlugin.getData(context).getString(KEY, null)
-            ?: return emptyList()
+        val raw = WidgetStore.loadEntriesJson(context) ?: return emptyList()
         return try {
             val array = JSONArray(raw)
             List(array.length()) { index -> parse(array.getJSONObject(index)) }
@@ -43,9 +41,18 @@ object WidgetEntries {
         }
     }
 
-    /** Entries the cycling widgets can show: the ones with a drawn QR. */
-    fun loadWithQr(context: Context): List<WidgetEntry> =
-        load(context).filter { it.qrPath != null }
+    /**
+     * What one widget shows: the entries chosen for it, or the pinned ones
+     * until a choice is made. Cycling widgets pass [requireQr] to keep only
+     * entries that have a drawn QR.
+     */
+    fun forWidget(context: Context, appWidgetId: Int, requireQr: Boolean): List<WidgetEntry> {
+        val selection = WidgetSelection.read(context, appWidgetId)
+        val chosen = load(context).filter { entry ->
+            if (selection == null) entry.pinned else entry.id in selection
+        }
+        return if (requireQr) chosen.filter { it.kind == "qr" && it.payload != null } else chosen
+    }
 
     private fun parse(item: JSONObject) = WidgetEntry(
         id = item.getInt("id"),
@@ -54,10 +61,11 @@ object WidgetEntries {
         initials = item.getString("initials"),
         kind = item.getString("kind"),
         subtitle = item.getString("subtitle"),
+        pinned = item.getBoolean("pinned"),
         tileLight = item.getLong("tileLight").toInt(),
         tileDark = item.getLong("tileDark").toInt(),
         accentLight = item.getLong("accentLight").toInt(),
         accentDark = item.getLong("accentDark").toInt(),
-        qrPath = if (item.isNull("qrPath")) null else item.getString("qrPath"),
+        payload = if (item.isNull("payload")) null else item.getString("payload"),
     )
 }

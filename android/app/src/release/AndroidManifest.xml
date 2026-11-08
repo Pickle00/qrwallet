@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- QR Wallet works fully offline. A scanner dependency (Google's
+         datatransport, used by ML Kit for usage metrics) asks for network
+         access; removing the permission in release builds means the app cannot
+         send anything off the device. Debug builds keep INTERNET for hot reload. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+</manifest>
