@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget colors. Light values mirror the app's light tokens
+     (lib/core/theme/app_colors.dart); the night file mirrors the dark ones. -->
+<resources>
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_surface_2">#ECEEF2</color>
+    <color name="widget_ink">#12141A</color>
+    <color name="widget_ink_2">#5B606B</color>
+    <color name="widget_ink_3">#8D919B</color>
+    <color name="widget_line">#E3E6EA</color>
+    <!-- The QR card stays white in dark mode so codes scan reliably. -->
+    <color name="widget_qr_card">#FFFFFF</color>
+</resources>
