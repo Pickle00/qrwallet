@@ -6,6 +6,21 @@ People juggle eSewa, Khalti, Fonepay and bank QRs, then dig through the gallery 
 
 There is no backend and no account. Everything stays on the device.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="200" alt="Home screen with pinned and saved entries"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/add-method.png" width="200" alt="Sheet with the ways to add a QR"><br><sub>Add a QR</sub></td>
+    <td align="center"><img src="docs/screenshots/save-qr.png" width="200" alt="Save QR form"><br><sub>Save QR</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/display-qr.png" width="200" alt="QR card shown over the home screen"><br><sub>Full-screen QR</sub></td>
+    <td align="center"><img src="docs/screenshots/display-link.png" width="200" alt="Link entry shown as a card"><br><sub>Link entry</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="200" alt="Settings screen"><br><sub>Settings</sub></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Add an entry** by scanning with the camera, importing a QR image from the gallery, pasting a link, or typing text details.
