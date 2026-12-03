@@ -1,5 +1,5 @@
 name: qrwallet
-description: "A new Flutter project."
+description: "QR Wallet is an offline Flutter app (Android first) that keeps all your payment QRs and share links in one place and shows any of them full-screen in one tap."
 publish_to: 'none'
 version: 0.1.0+1
 

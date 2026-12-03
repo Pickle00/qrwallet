@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plays on Android 12+ while the app starts (see values-v31/styles.xml). -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_splash_logo">
+    <target android:name="front_scale" android:animation="@animator/splash_front" />
+    <target android:name="red_scale" android:animation="@animator/splash_red_scale" />
+    <target android:name="red_rotate" android:animation="@animator/splash_red_rotate" />
+    <target android:name="blue_scale" android:animation="@animator/splash_blue_scale" />
+    <target android:name="blue_rotate" android:animation="@animator/splash_blue_rotate" />
+    <target android:name="ring_scale" android:animation="@animator/splash_ring" />
+    <target android:name="center_scale" android:animation="@animator/splash_center" />
+    <target android:name="tail_scale" android:animation="@animator/splash_tail" />
+</animated-vector>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Darkest stop of the logo tile gradient. -->
+    <color name="splash_background">#0F1116</color>
+</resources>
