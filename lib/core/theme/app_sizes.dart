@@ -67,7 +67,6 @@ abstract final class AppSizes {
   static const double tradingCardCode = 220;
   static const double tradingCardMaxWidth = 480;
   static const double watermarkStroke = 1.5;
-  static const double scrimBlur = 4;
   static const double tradingCardInset = 14;
   static const double tradingCardTextLeft = 68;
   static const double tradingCardCaptionTop = 44;

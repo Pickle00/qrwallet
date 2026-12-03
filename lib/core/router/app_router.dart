@@ -20,7 +20,9 @@ abstract final class AppRouter {
     routes: [
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) => HomeScreen(
+          openAddSheet: state.uri.queryParameters[AppRoutes.addQuery] == '1',
+        ),
         routes: [
           // Nested so that opening one of these from outside the app (a
           // widget) still has the home screen below it.

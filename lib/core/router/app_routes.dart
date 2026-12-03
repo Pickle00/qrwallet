@@ -10,6 +10,9 @@ abstract final class AppRoutes {
   static const String pasteLink = '/paste-link';
   static const String typeDetails = '/type-details';
 
+  /// Query flag on [home]: open the add-a-QR sheet as soon as it shows.
+  static const String addQuery = 'add';
+
   static const String settings = '/settings';
   static const String protectedEntries = '/settings/protected';
 

@@ -9,6 +9,8 @@
     <string name="widget_large_label">Large · 4×4</string>
     <string name="widget_large_description">Cycle through pinned QRs with ‹ › buttons</string>
 
+    <string name="shortcut_add_label">Add new QR</string>
+
     <string name="widget_eyebrow">QR WALLET</string>
     <string name="widget_pinned">PINNED</string>
     <string name="widget_previous">Previous QR</string>

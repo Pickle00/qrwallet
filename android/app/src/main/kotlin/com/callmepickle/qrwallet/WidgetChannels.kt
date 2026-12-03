@@ -2,6 +2,8 @@ package com.callmepickle.qrwallet
 
 import android.app.Activity
 import android.view.WindowManager
+import com.callmepickle.qrwallet.widget.AppShortcuts
+import com.callmepickle.qrwallet.widget.WidgetEntries
 import com.callmepickle.qrwallet.widget.WidgetStore
 import com.callmepickle.qrwallet.widget.WidgetUpdater
 import io.flutter.plugin.common.BinaryMessenger
@@ -24,6 +26,7 @@ object WidgetChannels {
                             ?: return@setMethodCallHandler result.error(ERROR_CODE, "No entries", null)
                         WidgetStore.saveEntries(context, json)
                         WidgetUpdater.updateAll(context)
+                        AppShortcuts.update(context, WidgetEntries.load(context))
                         result.success(null)
                     }
                     "readSelection" -> {

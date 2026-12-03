@@ -4,7 +4,7 @@ import android.content.Context
 
 /**
  * The entry ids chosen for each widget instance. The app writes them when the
- * owner finishes the picker (see lib/core/services/widget_sync_service.dart).
+ * owner finishes the picker (see lib/core/services/quick_access_sync_service.dart).
  */
 object WidgetSelection {
     /** Null while no choice was made, so the widget follows the pinned entries. */

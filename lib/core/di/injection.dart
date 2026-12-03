@@ -17,7 +17,7 @@ import 'package:qrwallet/core/services/qr_import_service.dart';
 import 'package:qrwallet/core/services/screen_display_service.dart';
 import 'package:qrwallet/core/services/screen_security_service.dart';
 import 'package:qrwallet/core/services/share_service.dart';
-import 'package:qrwallet/core/services/widget_sync_service.dart';
+import 'package:qrwallet/core/services/quick_access_sync_service.dart';
 import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
 import 'package:qrwallet/repositories/settings_repo/settings_repo.dart';
 
@@ -43,7 +43,7 @@ void configureDependencies() {
     ..registerLazySingleton(ScreenDisplayService.new)
     ..registerLazySingleton(ScreenSecurityService.new)
     ..registerLazySingleton(QrImportService.new)
-    ..registerLazySingleton(() => WidgetSyncService(repo: sl()))
+    ..registerLazySingleton(() => QuickAccessSyncService(repo: sl()))
     // BLoCs
     ..registerFactory(() => ThemeBloc(settingsRepo: sl()))
     ..registerFactory(() => WidgetPickerBloc(repo: sl(), widgetSync: sl()))

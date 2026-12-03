@@ -12,8 +12,37 @@ import 'package:qrwallet/widgets/app_error_view.dart';
 import 'package:qrwallet/widgets/app_fab.dart';
 import 'package:qrwallet/widgets/app_loading_indicator.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key, this.openAddSheet = false});
+
+  /// Open the add-a-QR sheet once the screen shows, as the app-icon
+  /// "Add new QR" shortcut asks.
+  final bool openAddSheet;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openAddSheet) _openAddSheetAfterFirstFrame();
+  }
+
+  @override
+  void didUpdateWidget(HomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.openAddSheet && !oldWidget.openAddSheet) {
+      _openAddSheetAfterFirstFrame();
+    }
+  }
+
+  void _openAddSheetAfterFirstFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showAddMethodSheet(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

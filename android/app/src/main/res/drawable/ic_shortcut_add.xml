@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plus on a soft tile: the icon of the "Add new QR" shortcut. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/widget_surface_2"
+        android:pathData="M0,0h48v48h-48z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,16V32M16,24H32"
+        android:strokeColor="@color/widget_ink"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.5" />
+</vector>

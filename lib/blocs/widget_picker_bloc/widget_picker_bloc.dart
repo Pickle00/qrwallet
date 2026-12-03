@@ -3,7 +3,7 @@ import 'package:qrwallet/blocs/widget_picker_bloc/widget_picker_event.dart';
 import 'package:qrwallet/blocs/widget_picker_bloc/widget_picker_state.dart';
 import 'package:qrwallet/core/errors/app_exceptions.dart';
 import 'package:qrwallet/core/errors/error_handler.dart';
-import 'package:qrwallet/core/services/widget_sync_service.dart';
+import 'package:qrwallet/core/services/quick_access_sync_service.dart';
 import 'package:qrwallet/models/entry_kind.dart';
 import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
 
@@ -11,7 +11,7 @@ import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
 class WidgetPickerBloc extends Bloc<WidgetPickerEvent, WidgetPickerState> {
   WidgetPickerBloc({
     required EntriesRepo repo,
-    required WidgetSyncService widgetSync,
+    required QuickAccessSyncService widgetSync,
   }) : _repo = repo,
        _widgetSync = widgetSync,
        super(const WidgetPickerState.initial()) {
@@ -21,7 +21,7 @@ class WidgetPickerBloc extends Bloc<WidgetPickerEvent, WidgetPickerState> {
   }
 
   final EntriesRepo _repo;
-  final WidgetSyncService _widgetSync;
+  final QuickAccessSyncService _widgetSync;
 
   Future<void> _onStarted(
     WidgetPickerStarted event,

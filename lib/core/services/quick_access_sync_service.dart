@@ -10,16 +10,17 @@ import 'package:qrwallet/models/entry_kind.dart';
 import 'package:qrwallet/models/entry_model.dart';
 import 'package:qrwallet/repositories/entries_repo/entries_repo.dart';
 
-/// Keeps the Android home-screen widgets in step with the saved entries.
+/// Keeps the Android quick-access features in step with the saved entries:
+/// the home-screen widgets and the app icon's long-press shortcuts.
 ///
 /// Widgets cannot run Dart, so after every change to the entries this hands
 /// the unprotected ones to the Android side, which keeps them encrypted and
 /// draws each QR itself when a widget refreshes. No QR image is ever written
-/// to disk. Each widget shows the entries chosen for it (see
+/// to disk. The same entries feed the pinned-entry shortcuts. Each widget shows the entries chosen for it (see
 /// [saveSelection]), or the pinned ones until a choice is made. Protected
 /// entries never reach the widgets.
-class WidgetSyncService {
-  WidgetSyncService({required EntriesRepo repo}) : _repo = repo;
+class QuickAccessSyncService {
+  QuickAccessSyncService({required EntriesRepo repo}) : _repo = repo;
 
   final EntriesRepo _repo;
   StreamSubscription<void>? _subscription;

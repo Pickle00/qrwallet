@@ -25,6 +25,9 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -38,7 +41,7 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
-        <!-- Home-screen widgets: see lib/core/services/widget_sync_service.dart. -->
+        <!-- Home-screen widgets: see lib/core/services/quick_access_sync_service.dart. -->
         <receiver
             android:name=".widget.SquareWidgetProvider"
             android:exported="false"

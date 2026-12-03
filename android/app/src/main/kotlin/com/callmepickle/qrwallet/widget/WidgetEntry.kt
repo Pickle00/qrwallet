@@ -7,7 +7,7 @@ import org.json.JSONObject
 
 /**
  * A pinned entry as the app wrote it for the widgets (see
- * lib/core/services/widget_sync_service.dart). Colors are ARGB ints.
+ * lib/core/services/quick_access_sync_service.dart). Colors are ARGB ints.
  */
 data class WidgetEntry(
     val id: Int,

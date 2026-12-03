@@ -24,6 +24,8 @@ object WidgetBitmaps {
     /** Pager dots stop making sense past this many entries. */
     private const val MAX_DOTS = 8
     private const val DOT_SIZE_DP = 6f
+    private const val SHORTCUT_ICON_DP = 108f
+    private const val SHORTCUT_GLYPH_DP = 40f
     private const val DOT_GAP_DP = 6f
     private const val BORDER_DP = 1f
 
@@ -132,6 +134,14 @@ object WidgetBitmaps {
         canvas.drawText(emoji ?: entry.initials, size / 2f, baseline, text)
         return result
     }
+
+    /**
+     * Square icon for a long-press shortcut: the entry's tile color with its
+     * emoji or initials, drawn edge to edge because the launcher masks it into
+     * its own shape.
+     */
+    fun shortcutIcon(context: Context, entry: WidgetEntry): Bitmap =
+        tile(context, entry, SHORTCUT_ICON_DP, 0f, SHORTCUT_GLYPH_DP)
 
     /** Pager dots with the [active] one stretched into a pill, or null when
      *  there is nothing to page through. */

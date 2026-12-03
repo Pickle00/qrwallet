@@ -15,8 +15,9 @@ import 'package:qrwallet/widgets/app_loading_indicator.dart';
 import 'package:qrwallet/widgets/entry_actions_sheet.dart';
 import 'package:qrwallet/widgets/locked_view.dart';
 
-/// Shows one saved entry full-screen at max brightness. QR entries float as a
-/// card over the previous screen; link and text entries get their own page.
+/// Shows one saved entry at max brightness, as a card floating over the
+/// previous screen. QR entries get a colored trading card; links and text get
+/// a dialog card with their details.
 class DisplayScreen extends StatelessWidget {
   const DisplayScreen({super.key, required this.id});
 

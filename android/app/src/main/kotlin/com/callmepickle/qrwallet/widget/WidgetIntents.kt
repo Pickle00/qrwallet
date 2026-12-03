@@ -21,7 +21,7 @@ object WidgetIntents {
         PendingIntent.getActivity(
             context,
             id,
-            entryIntent(context, id),
+            entryViewIntent(context, id),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
@@ -64,7 +64,8 @@ object WidgetIntents {
     /** The link a list row adds to [listTemplate]. */
     fun entryFillIn(id: Int): Intent = Intent().setData(Uri.parse("$ENTRY_URI$id"))
 
-    private fun entryIntent(context: Context, id: Int): Intent =
+    /** Opens one entry; used by widget taps and the app-icon shortcuts. */
+    fun entryViewIntent(context: Context, id: Int): Intent =
         Intent(Intent.ACTION_VIEW, Uri.parse("$ENTRY_URI$id"), context, MainActivity::class.java)
             .addFlags(OPEN_FLAGS)
 }

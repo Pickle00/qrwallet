@@ -9,13 +9,14 @@ import 'package:qrwallet/core/theme/app_sizes.dart';
 import 'package:qrwallet/core/theme/app_spacing.dart';
 import 'package:qrwallet/core/theme/app_typography.dart';
 import 'package:qrwallet/models/entry_model.dart';
-import 'package:qrwallet/screens/display_screen/widgets/display_page.dart';
+import 'package:qrwallet/screens/display_screen/widgets/display_dialog_card.dart';
+import 'package:qrwallet/screens/display_screen/widgets/display_overlay.dart';
 import 'package:qrwallet/widgets/app_button.dart';
 import 'package:qrwallet/widgets/app_icon_button.dart';
 import 'package:qrwallet/widgets/qr_box.dart';
 import 'package:qrwallet/widgets/section_label.dart';
 
-/// Full-screen view of saved text details: the text, a small QR, copy and
+/// Saved text details in the display overlay: the text, a small QR, copy and
 /// share.
 class DisplayTextView extends StatelessWidget {
   const DisplayTextView({super.key, required this.entry, required this.onMore});
@@ -27,43 +28,48 @@ class DisplayTextView extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<DisplayBloc>();
 
-    return DisplayPage(
-      entry: entry,
+    return DisplayOverlay(
       onMore: onMore,
-      contentSpacing: AppSpacing.m,
-      buildContent: (context, width) => [
-        _DetailsCard(
-          details: entry.payload,
-          onCopy: () => bloc.add(const DisplayEvent.copyRequested()),
-        ),
-        QrBox(
-          data: entry.payload,
-          boxSize: AppSizes.qrTextCard,
-          codeSize: AppSizes.qrTextCode,
-          radius: AppRadii.r26,
-          semanticLabel: 'QR code for ${entry.name}',
-        ),
-        Row(
-          children: [
-            Expanded(
-              child: AppButton(
-                label: 'Copy',
-                icon: AppIcons.copy18,
-                onPressed: () => bloc.add(const DisplayEvent.copyRequested()),
+      builder: (context, available) => DisplayDialogCard(
+        entry: entry,
+        available: available,
+        onMore: onMore,
+        contentSpacing: AppSpacing.v14,
+        buildContent: (context, innerWidth) => [
+          _DetailsCard(
+            details: entry.payload,
+            onCopy: () => bloc.add(const DisplayEvent.copyRequested()),
+          ),
+          QrBox(
+            data: entry.payload,
+            boxSize: AppSizes.qrTextCard,
+            codeSize: AppSizes.qrTextCode,
+            radius: AppRadii.r26,
+            semanticLabel: 'QR code for ${entry.name}',
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: AppButton(
+                  label: 'Copy',
+                  icon: AppIcons.copy18,
+                  onPressed: () => bloc.add(const DisplayEvent.copyRequested()),
+                ),
               ),
-            ),
-            const SizedBox(width: AppSpacing.v10),
-            Expanded(
-              child: AppButton(
-                label: 'Share',
-                icon: AppIcons.share18,
-                variant: AppButtonVariant.surface,
-                onPressed: () => bloc.add(const DisplayEvent.shareRequested()),
+              const SizedBox(width: AppSpacing.v10),
+              Expanded(
+                child: AppButton(
+                  label: 'Share',
+                  icon: AppIcons.share18,
+                  variant: AppButtonVariant.secondary,
+                  onPressed: () =>
+                      bloc.add(const DisplayEvent.shareRequested()),
+                ),
               ),
-            ),
-          ],
-        ),
-      ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -82,7 +88,7 @@ class _DetailsCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.v18),
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: colors.bg,
         borderRadius: AppRadii.circular(AppRadii.r24),
       ),
       child: Column(
@@ -96,7 +102,7 @@ class _DetailsCard extends StatelessWidget {
                 icon: AppIcons.copy16,
                 tooltip: 'Copy details',
                 diameter: AppSizes.iconButtonSm,
-                background: colors.bg,
+                background: colors.surface,
                 onPressed: onCopy,
               ),
             ],

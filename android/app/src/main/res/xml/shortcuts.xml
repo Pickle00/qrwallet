@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixed long-press shortcut. The pinned-entry shortcuts are added at runtime
+     by AppShortcuts. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="add_new"
+        android:shortcutLongLabel="@string/shortcut_add_label"
+        android:shortcutShortLabel="@string/shortcut_add_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="qrwallet://app/?add=1"
+            android:targetClass="com.callmepickle.qrwallet.MainActivity"
+            android:targetPackage="com.callmepickle.qrwallet" />
+    </shortcut>
+</shortcuts>
